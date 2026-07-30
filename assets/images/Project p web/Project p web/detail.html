@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detail Wisata</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">🌿 Detail Wisata</div>
+</nav>
+
+<div class="detail-container">
+
+  <img id="img">
+
+  <h1 id="nama"></h1>
+  <p class="desc" id="desc"></p>
+
+  <p id="jam"></p>
+  <p id="harga"></p>
+
+  <input type="number" id="jumlah" value="1" min="1">
+  <p>Total: <span id="total"></span></p>
+
+  <button onclick="reservasi()">Reservasi WhatsApp</button>
+
+</div>
+
+<script>
+
+// DATA
+const wisataData = {
+  "Bukit Sakura": {
+    desc: "Bukit Sakura adalah destinasi wisata yang menghadirkan nuansa Jepang di tengah sejuknya Kemiling. Cocok untuk foto dan menikmati pemandangan kota.",
+    jam: "08.00-21.00",
+    harga: 10000,
+    wa: "6281349080755",
+    img: "images/bukit.jpg"
+  },
+
+  "Kampoeng Vietnam": {
+    desc: "Kampoeng Vietnam menawarkan suasana desa Vietnam yang unik dan instagramable untuk wisata santai.",
+    jam: "08.00-22.00",
+    harga: 10000,
+    wa: "6281273437473",
+    img: "images/vietnam.jpg"
+  },
+
+  "Lengkung Langit": {
+    desc: "Lengkung Langit menawarkan pemandangan kota dari ketinggian dengan suasana sejuk.",
+    jam: "08.00-20.00",
+    harga: 15000,
+    wa: "6285173410187",
+    img: "images/lengkung.jpg"
+  },
+
+  "Farm Day Park": {
+    desc: "Wisata edukasi keluarga dengan berbagai wahana dan interaksi hewan.",
+    jam: "09.00-17.00",
+    harga: 20000,
+    wa: "6282182777767",
+    img: "images/farm.jpg"
+  },
+
+  "Taman Betung": {
+    desc: "Wisata alam dengan suasana sejuk dan cocok untuk bersantai.",
+    jam: "08.00-17.00",
+    harga: 15000,
+    wa: "6282280651781",
+    img: "images/betung.jpg"
+  },
+
+  "Lembah Durian": {
+    desc: "Tempat menikmati durian dan suasana alam terbuka.",
+    jam: "09.00-16.30",
+    harga: 10000,
+    wa: "6282269412219",
+    img: "images/durian.jpg"
+  },
+
+  "Air Terjun Batu Putu": {
+    desc: "Wisata edukasi dengan spot warna-warni menarik.",
+    jam: "08.00-17.00",
+    harga: 10000,
+    img: "images/pelangi.jpg"
+  },
+
+  "Puncak Vietnam": {
+    desc: "Pemandangan perbukitan indah untuk menikmati sunrise dan sunset.",
+    jam: "08.00-21.00",
+    harga: 10000,
+    wa: "62811725393",
+    img: "images/puncak.jpg"
+  },
+
+  "Puncak Mas": {
+    desc: "Tempat santai dengan kolam dan suasana pedesaan.",
+    jam: "08.00–22.00",
+    harga: 20.000,
+    wa: "6281279000990",
+    img: "images/kolam.jpg"
+  },
+
+  "Lembah BKP": {
+    desc: "Wisata alam tenang dengan pemandangan hijau.",
+    jam: "09.00-18.00",
+    harga: 10000,
+    wa: "6282184998074",
+    img: "images/bkp.jpg"
+  }
+};
+
+// AMBIL PARAMETER
+const url = new URLSearchParams(window.location.search);
+const nama = decodeURIComponent(url.get("nama"));
+
+// CEK DATA
+const data = wisataData[nama];
+
+if (!data) {
+  document.body.innerHTML = "<h2 style='text-align:center'>Data tidak ditemukan</h2>";
+} else {
+
+  function formatRupiah(angka){
+    return new Intl.NumberFormat('id-ID').format(angka);
+  }
+
+  document.getElementById("nama").innerText = nama;
+  document.getElementById("desc").innerText = data.desc;
+  document.getElementById("jam").innerText = "🕒 " + data.jam;
+  document.getElementById("harga").innerText = "💰 Rp " + formatRupiah(data.harga);
+  document.getElementById("img").src = data.img;
+
+  function updateTotal(){
+    let jumlah = document.getElementById("jumlah").value;
+    document.getElementById("total").innerText = "Rp " + formatRupiah(jumlah * data.harga);
+  }
+
+  updateTotal();
+  document.getElementById("jumlah").oninput = updateTotal;
+
+  window.reservasi = function(){
+    let jumlah = document.getElementById("jumlah").value;
+    let total = jumlah * data.harga;
+
+    let pesan = `Halo, saya ingin reservasi:
+Wisata: ${nama}
+Jumlah: ${jumlah}
+Total: Rp ${formatRupiah(total)}`;
+
+    window.open("https://wa.me/" + data.wa + "?text=" + encodeURIComponent(pesan));
+  }
+
+}
+
+</script>
+
+</body>
+</html>

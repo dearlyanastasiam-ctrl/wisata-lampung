@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">👤 Profile</div>
+</nav>
+
+<div class="profile-container">
+
+  <h2>Profile Saya</h2>
+
+  <!-- FOTO -->
+  <div class="foto-wrapper">
+    <img id="fotoPreview" src="https://via.placeholder.com/150">
+  </div>
+
+  <input type="file" onchange="uploadFoto(event)">
+
+  <!-- DATA -->
+  <div class="form-group">
+    <label>Nama</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Masukkan email">
+  </div>
+
+  <div class="form-group">
+    <label>No HP</label>
+    <input type="text" id="hp" placeholder="Masukkan nomor HP">
+  </div>
+
+  <button onclick="simpanProfile()">Simpan Profile</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

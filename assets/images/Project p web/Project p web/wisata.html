@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wisata Kemiling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">🌿 Wisata Kemiling</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="wisata.html" class="active">Wisata</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="tentang.html">Tentang</a></li>
+  </ul>
+</nav>
+
+<input type="text" id="searchInput" placeholder="Cari wisata..." onkeyup="searchWisata()">
+
+<section class="wisata-list">
+
+<a href="detail.html?nama=Bukit%20Sakura" class="wisata">
+  <div class="card">
+    <img src="images/bukit.jpg">
+    <h3>Bukit Sakura</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Kampoeng%20Vietnam" class="wisata">
+  <div class="card">
+    <img src="images/kampoeng-vietnam-lampung_169.jpeg">
+    <h3>Kampoeng Vietnam</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Lengkung%20Langit" class="wisata">
+  <div class="card">
+    <img src="images/lengkung.jpg">
+    <h3>Lengkung Langit</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Farm%20Day%20Park" class="wisata">
+  <div class="card">
+    <img src="images/farmday.jpg">
+    <h3>Farm Day Park</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Taman%20Betung" class="wisata">
+  <div class="card">
+    <img src="images/tamanbetung.jpg">
+    <h3>Taman Betung</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Lembah%20Durian" class="wisata">
+  <div class="card">
+    <img src="images/lembahdurian.jpg">
+    <h3>Lembah Durian</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Air%20Terjun%20Batu%20Putu" class="wisata">
+  <div class="card">
+    <img src="images/batuputu.jpg">
+    <h3>Lembah Pelangi</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Puncak%20Vietnam" class="wisata">
+  <div class="card">
+    <img src="images/puncak.jpg">
+    <h3>Puncak Vietnam</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Puncakg%20Mas" class="wisata">
+  <div class="card">
+    <img src="images/wisata-puncak-mas-lampung.jpg">
+    <h3>Wong Kede</h3>
+  </div>
+</a>
+
+<a href="detail.html?nama=Lembah%20BKP" class="wisata">
+  <div class="card">
+    <img src="images/lembahbkp.jpg">
+    <h3>Lembah BKP</h3>
+  </div>
+</a>
+
+</section>
+
+<script>
+function searchWisata() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.getElementsByClassName("wisata");
+
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    cards[i].style.display = text.includes(input) ? "" : "none";
+  }
+}
+</script>
+
+</body>
+</html>
